@@ -1,0 +1,185 @@
+# ============================================
+# ROS 2 / Colcon 构建产物
+# ============================================
+# Colcon 工作空间构建产物（容器内，但保留配置）
+install/
+build/
+log/
+.ros/
+
+# Colcon 缓存
+.colcon/
+
+# ============================================
+# Docker 相关
+# ============================================
+# Docker 构建缓存（保留 Dockerfile 和 docker-compose.yml）
+.dockerignore
+
+# ============================================
+# C++ 编译产物
+# ============================================
+# CMake 生成文件
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.cmake
+!CMakeLists.txt
+
+# 编译产物
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+
+# 调试文件
+*.dSYM/
+*.su
+*.idb
+*.pdb
+
+# ============================================
+# Python
+# ============================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.venv/
+venv/
+ENV/
+env/
+
+# ============================================
+# 项目特定目录（运行时生成）
+# ============================================
+# 数据目录（保留目录结构，忽略内容）
+data/*
+!data/.gitkeep
+
+# 日志目录
+logs/*
+!logs/.gitkeep
+
+# 配置文件中的敏感信息（可选，根据实际情况调整）
+# config/*.yaml
+# config/*.json
+
+# ============================================
+# IDE 和编辑器
+# ============================================
+# VSCode
+.vscode/
+*.code-workspace
+
+# CLion
+.idea/
+cmake-build-*/
+
+# Qt Creator
+*.pro.user
+*.pro.user.*
+
+# Visual Studio Code
+.history/
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+.vim/
+
+# Emacs
+*~
+\#*\#
+.\#*
+
+# ============================================
+# 操作系统文件
+# ============================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+*~
+.directory
+.Trash-*
+
+# ============================================
+# 临时文件和备份
+# ============================================
+*.tmp
+*.temp
+*.bak
+*.backup
+*.old
+*.orig
+*.save
+*.swp
+*.swo
+
+# ============================================
+# 文档生成
+# ============================================
+docs/_build/
+docs/.doctrees/
+*.pdf
+!docs/*.pdf
+
+# ============================================
+# 测试覆盖率
+# ============================================
+*.gcov
+*.gcda
+*.gcno
+coverage/
+*.lcov
+
+# ============================================
+# 其他
+# ============================================
+# 环境变量文件
+.env
+.env.local
+.env.*.local
+
+# 密钥和证书
+*.key
+*.pem
+*.crt
+*.cert
+secrets/
+
+# 压缩文件（可选，根据项目需要）
+# *.zip
+# *.tar.gz
+# *.rar

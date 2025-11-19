@@ -1,0 +1,89 @@
+
+# 定义共享 volume（可选，便于多个服务共用）
+volumes:
+  agv-workspace-data:
+    driver: local
+  agv-ros-install:
+    driver: local
+
+services:
+  # ==================== 感知服务 ====================
+  agv-perception:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: agv-perception-dev
+    working_dir: /workspace
+    tty: true
+    stdin_open: true
+    privileged: true
+    network_mode: host
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+      - ROS_DOMAIN_ID=42
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ../src/agv_perception:/workspace/src/agv_perception:rw
+      - ../data:/workspace/data:rw
+      - ../scripts:/workspace/scripts:rw
+      - /dev:/dev:rw
+      - ../logs:/workspace/logs:rw
+      - ../config:/workspace/config:rw
+      - agv-ros-install:/workspace/install:rw
+      - agv-workspace-data:/workspace/data:rw
+    command: bash
+
+  # ==================== 控制服务 ====================
+  agv-control:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: agv-control-dev
+    working_dir: /workspace
+    tty: true
+    stdin_open: true
+    privileged: true
+    network_mode: host
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+      - ROS_DOMAIN_ID=42
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ../src/agv_control:/workspace/src/agv_control:rw
+      - ../data:/workspace/data:rw
+      - ../scripts:/workspace/scripts:rw
+      - /dev:/dev:rw
+      - ../logs:/workspace/logs:rw
+      - ../config:/workspace/config:rw
+      - agv-ros-install:/workspace/install:rw
+      - agv-workspace-data:/workspace/data:rw
+    command: bash
+
+  # ==================== 定位服务 ====================
+  agv-localization:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: agv-localization-dev
+    working_dir: /workspace
+    tty: true
+    stdin_open: true
+    privileged: true
+    network_mode: host
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+      - ROS_DOMAIN_ID=42
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ../src/agv_localization:/workspace/src/agv_localization:rw
+      - ../data:/workspace/data:rw
+      - ../scripts:/workspace/scripts:rw
+      - /dev:/dev:rw
+      - ../logs:/workspace/logs:rw
+      - ../config:/workspace/config:rw
+      - agv-ros-install:/workspace/install:rw
+      - agv-workspace-data:/workspace/data:rw
+    command: bash
